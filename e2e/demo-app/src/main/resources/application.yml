@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: actuator-demo-app
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,threaddump,loggers,httpexchanges,mappings,env
+  endpoint:
+    health:
+      show-details: always
