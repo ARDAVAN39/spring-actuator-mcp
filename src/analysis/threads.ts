@@ -145,7 +145,7 @@ export function summariseThreadDump(dump: ThreadDump): ThreadSummary {
   const groups = new Map<string, ThreadInfo[]>()
   for (const t of threads) {
     const top = t.stackTrace?.[0]
-    if (!top) continue
+    if (!top || deadlocked.has(t.threadName)) continue // already reported as a deadlock
     const key = frameToString({ ...top, lineNumber: undefined })
     groups.set(key, [...(groups.get(key) ?? []), t])
   }

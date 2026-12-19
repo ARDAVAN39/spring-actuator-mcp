@@ -28,6 +28,17 @@ describe('summariseHttpExchanges', () => {
     expect(summary.to).toBe('2026-12-19T10:00:03Z')
   })
 
+  it('leaves out requests to the actuator itself', () => {
+    const summary = summariseHttpExchanges([
+      exchange('GET', 'http://localhost:8080/actuator/metrics/jvm.memory.used', 200, 'PT0.9S', '2026-12-19T10:00:00Z'),
+      exchange('GET', 'http://localhost:8080/actuator', 200, 'PT0.1S', '2026-12-19T10:00:00Z'),
+      exchange('GET', 'http://localhost:8080/actuatorish', 200, 'PT0.1S', '2026-12-19T10:00:00Z'),
+    ])
+
+    expect(summary.exchanges).toBe(1)
+    expect(summary.slowest[0]!.path).toBe('/actuatorish')
+  })
+
   it('handles an empty repository', () => {
     expect(summariseHttpExchanges([])).toMatchObject({ exchanges: 0, slowest: [], busiestPaths: [] })
   })

@@ -28,8 +28,14 @@ function pathOf(uri: string | undefined): string {
   }
 }
 
+/**
+ * Requests to /actuator itself (including the ones this server makes) are left out, so the
+ * summary describes the application's real traffic.
+ */
 export function summariseHttpExchanges(exchanges: HttpExchange[]): HttpTrafficSummary {
-  const rows = exchanges.map((e) => ({
+  const rows = exchanges
+    .filter((e) => !/^\/actuator(\/|$)/.test(pathOf(e.request?.uri)))
+    .map((e) => ({
     method: e.request?.method ?? '?',
     path: pathOf(e.request?.uri),
     status: e.response?.status,

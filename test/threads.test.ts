@@ -74,6 +74,20 @@ describe('summariseThreadDump', () => {
     expect(summary.pools[0]).toMatchObject({ name: 'http-nio-8080-exec', threads: 5 })
   })
 
+  it('does not repeat deadlocked threads as a hotspot', () => {
+    const dump = {
+      threads: [
+        thread(1, 'transfer-1', 'BLOCKED', ['com.bank.Transfer.run'], { name: 'B', ownerId: 2, ownerName: 'transfer-2' }),
+        thread(2, 'transfer-2', 'BLOCKED', ['com.bank.Transfer.run'], { name: 'A', ownerId: 1, ownerName: 'transfer-1' }),
+      ],
+    }
+
+    const summary = summariseThreadDump(dump)
+
+    expect(summary.deadlocks).toHaveLength(1)
+    expect(summary.hotspots).toEqual([])
+  })
+
   it('does not list idle threads parked in the same place as a hotspot', () => {
     const park = ['jdk.internal.misc.Unsafe.park', 'java.util.concurrent.locks.LockSupport.park']
     const dump = { threads: [1, 2, 3, 4].map((i) => thread(i, `worker-${i}`, 'WAITING', park)) }
