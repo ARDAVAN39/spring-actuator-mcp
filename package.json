@@ -1,0 +1,47 @@
+{
+  "name": "spring-actuator-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that lets AI assistants inspect and diagnose Spring Boot applications through Actuator",
+  "type": "module",
+  "bin": {
+    "spring-actuator-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --dir test",
+    "test:e2e": "vitest run --dir e2e",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "spring-boot",
+    "actuator",
+    "java",
+    "observability",
+    "ai",
+    "claude"
+  ],
+  "author": "Ardavan Shahoveisi",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ARDAVAN39/spring-actuator-mcp.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
